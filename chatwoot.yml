@@ -8,8 +8,9 @@ services:
       NODE_ENV: "production"
       INSTALLATION_ENV: "docker"
       SECRET_KEY_BASE: "chave_unica"
-      FRONTEND_URL: "http://chatwoot-flow:3000"
+      FRONTEND_URL: "https://chatwoot.techcruz.me"
       ENABLE_ACCOUNT_SIGNUP: "false"
+      ACTIVE_STORAGE_HOST: "https://chatwoot.techcruz.me"
 
       # Banco e Redis (caso estejam em outro compose ou serviços)
       POSTGRES_HOST: "postgres"
@@ -25,7 +26,7 @@ services:
       STORAGE_ACCESS_KEY_ID: "0XggPPlXeMJVsqoTblIz"
       STORAGE_SECRET_ACCESS_KEY: "cO8lTX9wKcn3NBGdp2itSoV7skeqnizQsbKIRgfZ"
       STORAGE_REGION: "us-east-1"
-      STORAGE_ENDPOINT: "http://chatwoot-flow:9002"
+      STORAGE_ENDPOINT: "http://minio:9000"
       STORAGE_FORCE_PATH_STYLE: "true"
       AWS_REGION: "us-east-1"
 
@@ -48,7 +49,7 @@ services:
     command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
 
   chatwoot-sidekiq:
-    image: chatwoot/chatwoot:v4.0.3
+    image: chatwoot/chatwoot:v4.1.0
 
     environment:
       RAILS_ENV: "production"
@@ -56,22 +57,22 @@ services:
       INSTALLATION_ENV: "docker"
 
       SECRET_KEY_BASE: "chave_unica"
-      FRONTEND_URL: "http://chatwoot-flow:3000"
+      FRONTEND_URL: "https://chatwoot.techcruz.me"
       ENABLE_ACCOUNT_SIGNUP: "false"
+      ACTIVE_STORAGE_HOST: "https://chatwoot.techcruz.me"
 
       POSTGRES_HOST: "postgres"
       POSTGRES_USERNAME: "postgres"
       POSTGRES_PASSWORD: "minha_senha"
       POSTGRES_DATABASE: "chatwoot"
       REDIS_URL: "redis://redis:6379"
-      #ACTIVE_STORAGE_SERVICE: local
-      #Mesmas configs de MinIO/S3
+
       ACTIVE_STORAGE_SERVICE: "s3_compatible"
       STORAGE_BUCKET_NAME: "chatwoot"
-      STORAGE_ACCESS_KEY_ID: "0XggPPlXeMJVsqoTblIz"
-      STORAGE_SECRET_ACCESS_KEY: "cO8lTX9wKcn3NBGdp2itSoV7skeqnizQsbKIRgfZ"
+      STORAGE_ACCESS_KEY_ID: "Ml60w4YBLVUGo1CU14Mo"
+      STORAGE_SECRET_ACCESS_KEY: "jgCyTbd9vNiHyy26FmGF8YdSDj1zpbF2YnZI0fyb"
       STORAGE_REGION: "us-east-1"
-      STORAGE_ENDPOINT: "http://chatwoot-flow:9002"
+      STORAGE_ENDPOINT: "http://minio:9000"
       STORAGE_FORCE_PATH_STYLE: "true"
       AWS_REGION: "us-east-1"
 

@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token eyJhIjoiZTdiZDBlYzk5NDQ2YzlmYjEzZDU2NGY5OTQ4YTQ2NjMiLCJ0IjoiZjlkYjY0OTAtYjJjMy00YzkwLTkxZGItMjNlZTVlYzMwYTc2IiwicyI6IlpUYzROakE1TURVdE5XRTRNQzAwWlRVekxUa3pPVGd0TWpNeFpESTJaV1ZsWVRBeSJ9
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    external: true
